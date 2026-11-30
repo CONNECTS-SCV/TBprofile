@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TB-Profiler 분석 결과</title>
+<meta name="description" content="결핵균 유전체에서 TB-Profiler로 예측한 약제내성과 계통 결과">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.layout { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 820px) { .layout { grid-template-columns: 1fr; } .runs { max-height: 260px; } }
+.runs { max-height: 75vh; }
+.intro { display: grid; gap: 6px; }
+.intro p { max-width: 75ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro" style="display:grid">
+    <h1>TB-Profiler 분석 결과</h1>
+    <p class="muted">결핵균(<i>M. tuberculosis</i>) 유전체 데이터를 <a href="https://github.com/jodyphelan/TBProfiler" target="_blank" rel="noopener">TB-Profiler</a>로 분석해 약제내성, 계통, spoligotype을 예측한 결과입니다. 판정은 WHO 변이 카탈로그 v3 기반 DB(who_v3)를 따릅니다. 연구용 예측이며 진단 결과가 아닙니다.</p>
+  </header>
+
+  <div class="layout">
+    <section class="panel" aria-labelledby="h-list">
+      <h2 id="h-list">결과 목록</h2>
+      <div class="runs" id="runs"><div class="empty">불러오는 중…</div></div>
+    </section>
+    <section class="panel" id="detail" aria-live="polite">
+      <div class="empty">결과 목록에서 하나를 고르세요.</div>
+    </section>
+  </div>
+
+  <details>
+    <summary>결과 읽는 법</summary>
+    <div style="display:grid;gap:8px" class="small">
+      <p><b>판정</b>: R은 내성 근거 변이가 있다는 뜻입니다. R (low)·R (high)는 DB에 적힌 내성 수준, W는 근거 변이에 경고가 붙은 경우입니다.</p>
+      <p><b>근거 없음 / 확인 불가</b>: "근거 없음"은 판정에 필요한 위치를 읽었고 내성 변이가 없었다는 뜻입니다. "확인 불가"는 커버리지가 부족해 그 위치를 읽지 못했다는 뜻으로, 감수성을 뜻하지 않습니다.</p>
+      <p><b>빈도</b>: 그 위치의 read 중 변이를 가진 비율입니다. 1.00보다 작으면 내성균과 감수성균이 섞인 이질내성일 수 있습니다.</p>
+      <p><b>내성 유형</b>: WHO 2021 정의 (RR-TB, HR-TB, MDR-TB, Pre-XDR-TB, XDR-TB).</p>
+    </div>
+  </details>
+</div>
+
+<script src="render.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+let list = [], selected = null, sampleTab = 0;
+const cache = {};
+
+async function getJSON(path) {
+  const r = await fetch(path + "?t=" + Date.now());
+  if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  return r.json();
+}
+
+function renderList() {
+  $("#runs").innerHTML = list.length ? list.map(r => `<button type="button" class="runitem" data-id="${r.run_id}" aria-current="${r.run_id === selected}">
+      <span class="t">${esc(r.title)}</span><span class="pill ${r.samples.some(s => s.drtype !== "Susceptible") ? "r" : "s"}">${esc([...new Set(r.samples.map(s => s.drtype))].join(", "))}</span>
+      <span class="d">${fmtTime(r.createdAt)} · ${r.samples.length}개 샘플</span></button>`).join("")
+    : `<div class="empty">아직 공개된 결과가 없습니다.</div>`;
+  $("#runs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { location.hash = "r" + b.dataset.id; }));
+}
+
+async function show(id) {
+  selected = id; sampleTab = 0; renderList();
+  const box = $("#detail");
+  if (!cache[id]) {
+    box.innerHTML = `<div class="empty">불러오는 중…</div>`;
+    try { cache[id] = await getJSON(`data/runs/${id}.json`); }
+    catch (e) { box.innerHTML = `<div class="msg err">결과를 불러오지 못했습니다. 목록에서 내려간 결과일 수 있습니다.</div>`; return; }
+  }
+  draw(cache[id]);
+}
+
+function draw(run) {
+  const box = $("#detail");
+  const tabs = run.samples.length > 1 ? `<div class="tabs" role="tablist">${run.samples.map((s, i) =>
+    `<button type="button" class="pill ${i === sampleTab ? "q" : "n"}" role="tab" aria-selected="${i === sampleTab}" data-i="${i}" style="cursor:pointer;font-size:.85rem;padding:4px 12px">${esc(s.id)}</button>`).join("")}</div>` : "";
+  box.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline"><h2>${esc(run.title)}</h2>
+      <span class="muted small">분석 ${fmtTime(run.createdAt)} · 소요 ${dur(run.createdAt, run.updatedAt)}</span></div>` + tabs + sampleHTML(run.samples[sampleTab]);
+  box.querySelectorAll("[role=tab]").forEach(b => b.addEventListener("click", () => { sampleTab = +b.dataset.i; draw(run); }));
+}
+
+function route() {
+  const m = location.hash.match(/^#r(\d+)$/);
+  const id = m ? +m[1] : (list[0] && list[0].run_id);
+  if (id) show(id);
+}
+
+(async () => {
+  try { list = await getJSON("data/runs.json"); }
+  catch { list = []; }
+  renderList(); route();
+})();
+window.addEventListener("hashchange", route);
+</script>
+</body>
+</html>
