@@ -13,14 +13,48 @@
 .runs { max-height: 75vh; }
 .intro { display: grid; gap: 6px; }
 .intro p { max-width: 75ch; }
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.about section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.about ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .9rem; }
+.about li b { font-weight: 500; }
+.about .src { font-size: .85rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="intro" style="display:grid">
     <h1>TB-Profiler 분석 결과</h1>
-    <p class="muted">결핵균(<i>M. tuberculosis</i>) 유전체 데이터를 <a href="https://github.com/jodyphelan/TBProfiler" target="_blank" rel="noopener">TB-Profiler</a>로 분석해 약제내성, 계통, spoligotype을 예측한 결과입니다. 판정은 WHO 변이 카탈로그 v3 기반 DB(who_v3)를 따릅니다. 연구용 예측이며 진단 결과가 아닙니다.</p>
+    <p class="muted">결핵균 유전체 데이터에서 약제내성, 계통, spoligotype을 예측한 결과입니다. 연구용이며 진단에 쓸 수 없습니다.</p>
   </header>
+
+  <div class="about">
+    <section aria-labelledby="h-now">
+      <h2 id="h-now">지금 올라온 결과</h2>
+      <ul>
+        <li><b>por5A</b>: TB-Profiler 공식 테스트 샘플입니다. 정답이 알려진 샘플로 분석이 제대로 도는지 확인했습니다. 결과(lineage4.3.4.2, MDR-TB, 내성 변이 5개)가 테스트 코드의 기대값과 같고, FASTQ와 VCF 입력의 결과도 같습니다.</li>
+        <li><b>저장소 예제 FASTQ</b>: read 16,587개짜리 작은 파일입니다. 표적 유전자 76개 중 70개를 읽지 못해 rpoB만 판정됐습니다. 커버리지가 부족하면 결과가 어떻게 나오는지 보여주는 예시입니다.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="h-input">
+      <h2 id="h-input">데이터를 넣으면 볼 수 있는 것</h2>
+      <ul>
+        <li><b>입력</b>: Illumina · Nanopore · PacBio FASTQ, BAM, VCF, 조립 서열 FASTA, ENA/SRA 런 번호</li>
+        <li><b>결과</b>: 21개 약제별 내성 판정과 근거 변이, 변이 빈도(이질내성 확인), 계통, spoligotype, 유전자별 커버리지</li>
+        <li>표적 유전자가 모두 충분히 읽힌 전장 데이터라면 21개 약제를 모두 판정할 수 있습니다.</li>
+        <li>이 페이지는 보기 전용입니다. 새 분석은 관리자가 실행해 올립니다.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="h-base">
+      <h2 id="h-base">기반</h2>
+      <ul>
+        <li><b>분석 도구</b>: <a href="https://github.com/jodyphelan/TBProfiler" target="_blank" rel="noopener">TB-Profiler</a> 7.0.1 (master, e7873d3), pathogen-profiler 5.5.0</li>
+        <li><b>판정 DB</b>: who_v3, WHO 결핵 변이 카탈로그 v3 기반 (커밋 618cf0ff, 변이 41,139개)</li>
+        <li><b>파이프라인</b>: trimmomatic 트리밍 → bwa 매핑 (Nanopore·PacBio는 minimap2) → freebayes 변이 호출, delly 구조변이, IS6110 삽입 → snpEff 주석</li>
+        <li><b>실행 환경</b>: GitHub Actions Ubuntu 서버, bioconda 패키지</li>
+      </ul>
+      <p class="src">인용: Phelan et al., <a href="https://genomemedicine.biomedcentral.com/articles/10.1186/s13073-019-0650-x" target="_blank" rel="noopener">Genome Medicine 2019</a></p>
+    </section>
+  </div>
 
   <div class="layout">
     <section class="panel" aria-labelledby="h-list">
@@ -32,15 +66,6 @@
     </section>
   </div>
 
-  <details>
-    <summary>결과 읽는 법</summary>
-    <div style="display:grid;gap:8px" class="small">
-      <p><b>판정</b>: R은 내성 근거 변이가 있다는 뜻입니다. R (low)·R (high)는 DB에 적힌 내성 수준, W는 근거 변이에 경고가 붙은 경우입니다.</p>
-      <p><b>근거 없음 / 확인 불가</b>: "근거 없음"은 판정에 필요한 위치를 읽었고 내성 변이가 없었다는 뜻입니다. "확인 불가"는 커버리지가 부족해 그 위치를 읽지 못했다는 뜻으로, 감수성을 뜻하지 않습니다.</p>
-      <p><b>빈도</b>: 그 위치의 read 중 변이를 가진 비율입니다. 1.00보다 작으면 내성균과 감수성균이 섞인 이질내성일 수 있습니다.</p>
-      <p><b>내성 유형</b>: WHO 2021 정의 (RR-TB, HR-TB, MDR-TB, Pre-XDR-TB, XDR-TB).</p>
-    </div>
-  </details>
 </div>
 
 <script src="render.js"></script>
