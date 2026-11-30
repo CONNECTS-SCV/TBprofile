@@ -29,14 +29,14 @@
 
   <div class="about">
     <section aria-labelledby="h-now">
-      <h2 id="h-now">지금 올라온 결과</h2>
+      <h2 id="h-now">Published Results</h2>
       <ul>
         <li><b>por5A</b>: TB-Profiler 공식 테스트 샘플입니다. 정답이 알려진 샘플로 분석이 제대로 도는지 확인했습니다. 결과(lineage4.3.4.2, MDR-TB, 내성 변이 5개)가 테스트 코드의 기대값과 같고, FASTQ와 VCF 입력의 결과도 같습니다.</li>
         <li><b>저장소 예제 FASTQ</b>: read 16,587개짜리 작은 파일입니다. 표적 유전자 76개 중 70개를 읽지 못해 rpoB만 판정됐습니다. 커버리지가 부족하면 결과가 어떻게 나오는지 보여주는 예시입니다.</li>
       </ul>
     </section>
     <section aria-labelledby="h-input">
-      <h2 id="h-input">데이터를 넣으면 볼 수 있는 것</h2>
+      <h2 id="h-input">Inputs &amp; Outputs</h2>
       <ul>
         <li><b>입력</b>: Illumina · Nanopore · PacBio FASTQ, BAM, VCF, 조립 서열 FASTA, ENA/SRA 런 번호</li>
         <li><b>결과</b>: 21개 약제별 내성 판정과 근거 변이, 변이 빈도(이질내성 확인), 계통, spoligotype, 유전자별 커버리지</li>
@@ -45,7 +45,7 @@
       </ul>
     </section>
     <section aria-labelledby="h-base">
-      <h2 id="h-base">기반</h2>
+      <h2 id="h-base">Methods &amp; Sources</h2>
       <ul>
         <li><b>분석 도구</b>: <a href="https://github.com/jodyphelan/TBProfiler" target="_blank" rel="noopener">TB-Profiler</a> 7.0.1 (master, e7873d3), pathogen-profiler 5.5.0</li>
         <li><b>판정 DB</b>: who_v3, WHO 결핵 변이 카탈로그 v3 기반 (커밋 618cf0ff, 변이 41,139개)</li>
