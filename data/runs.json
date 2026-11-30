@@ -1,5 +1,17 @@
 [
  {
+  "run_id": 46410006148,
+  "title": "por5A_fastq",
+  "createdAt": "2026-11-30T11:30:46Z",
+  "samples": [
+   {
+    "id": "por5A_fastq",
+    "drtype": "MDR-TB",
+    "sub_lineage": "lineage4.3.4.2"
+   }
+  ]
+ },
+ {
   "run_id": 46408279779,
   "title": "Keep snpEff share dir (removing it breaks the snpEff wrapper)",
   "createdAt": "2026-11-30T11:19:40Z",
