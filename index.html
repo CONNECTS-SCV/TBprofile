@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TB-Profiler Results</title>
 <meta name="description" content="Drug resistance and lineage predictions from Mycobacterium tuberculosis sequencing data, generated with TB-Profiler.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
 header { display: grid; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line-strong); }
@@ -27,45 +27,45 @@ header p { max-width: 80ch; }
 <div class="wrap">
   <header>
     <h1>TB-Profiler Results</h1>
-    <p class="muted">Drug resistance, lineage and spoligotype predictions from <i>Mycobacterium tuberculosis</i> sequencing data. For research use only; not for diagnostic use.</p>
+    <p class="muted" lang="ko">결핵균(<i>Mycobacterium tuberculosis</i>) 시퀀싱 데이터로부터 예측한 약제내성, 계통, spoligotype 결과입니다. 연구용이며 진단 목적으로 사용할 수 없습니다.</p>
   </header>
 
-  <div class="about">
+  <div class="about" lang="ko">
     <section aria-labelledby="h-now">
-      <h3 id="h-now">Published results</h3>
+      <h3 id="h-now">게시 결과</h3>
       <dl>
         <dt>por5A</dt>
-        <dd>Official TB-Profiler test sample with a known profile, used to validate the pipeline. Calls (lineage 4.3.4.2, MDR-TB, five resistance mutations) match the expected values in the upstream test suite; FASTQ and VCF inputs give identical calls.</dd>
-        <dt>Repository example FASTQ</dt>
-        <dd>16,587 reads. 70 of 76 target genes have no coverage, so only <i>rpoB</i> could be evaluated. Included to show how insufficient coverage is reported.</dd>
+        <dd>결과가 알려진 TB-Profiler 공식 테스트 샘플로, 파이프라인 검증에 사용했습니다. 계통(lineage 4.3.4.2), 내성 유형(MDR-TB), 내성 변이 5개가 원 저장소 테스트 코드의 기대값과 일치하며, FASTQ와 VCF 입력의 결과가 동일합니다.</dd>
+        <dt>저장소 예제 FASTQ</dt>
+        <dd>read 16,587개 규모의 소형 데이터입니다. 표적 유전자 76개 중 70개가 커버리지 0이어서 <i>rpoB</i>만 판정되었습니다. 커버리지 부족 시의 보고 형태를 보여 주는 예시입니다.</dd>
       </dl>
     </section>
     <section aria-labelledby="h-io">
-      <h3 id="h-io">Inputs and outputs</h3>
+      <h3 id="h-io">입력 및 출력</h3>
       <dl>
-        <dt>Accepted input</dt>
-        <dd>Illumina, Oxford Nanopore or PacBio FASTQ; BAM; VCF; assembled genome FASTA; ENA/SRA run accession.</dd>
-        <dt>Reported</dt>
-        <dd>Interpretation for 21 drugs with supporting mutations, allele frequency (heteroresistance), lineage, in silico spoligotype, per-gene coverage.</dd>
-        <dt>Coverage requirement</dt>
-        <dd>All 21 drugs can be evaluated only when every target gene is adequately covered; uncovered drugs are reported as not evaluable.</dd>
-        <dt>Access</dt>
-        <dd>Read-only. Analyses are run and published by the maintainer.</dd>
+        <dt>지원 입력</dt>
+        <dd>Illumina · Oxford Nanopore · PacBio FASTQ, BAM, VCF, 조립 유전체 FASTA, ENA/SRA 런 번호</dd>
+        <dt>보고 항목</dt>
+        <dd>21개 약제별 내성 판정과 근거 변이, 변이 빈도(이질내성), 계통, in silico spoligotype, 유전자별 커버리지</dd>
+        <dt>커버리지 요건</dt>
+        <dd>21개 약제 전체 판정에는 모든 표적 유전자의 충분한 커버리지가 필요합니다. 판정 위치를 읽지 못한 약제는 Not evaluable로 표시됩니다.</dd>
+        <dt>이용 범위</dt>
+        <dd>열람 전용입니다. 분석 실행과 결과 게시는 관리자가 수행합니다.</dd>
       </dl>
     </section>
     <section aria-labelledby="h-meth">
-      <h3 id="h-meth">Methods and sources</h3>
+      <h3 id="h-meth">분석 방법 및 출처</h3>
       <dl>
-        <dt>Software</dt>
-        <dd><a href="https://github.com/jodyphelan/TBProfiler" target="_blank" rel="noopener">TB-Profiler</a> 7.0.1 (master, e7873d3); pathogen-profiler 5.5.0</dd>
-        <dt>Mutation database</dt>
-        <dd>who_v3, derived from the WHO mutation catalogue v3 (commit 618cf0ff; 41,139 variants in 74 genes)</dd>
-        <dt>Pipeline</dt>
-        <dd>Trimmomatic → BWA-MEM (minimap2 for long reads) → FreeBayes; Delly for structural variants; IS6110 insertion calling; snpEff annotation</dd>
-        <dt>Runtime</dt>
-        <dd>GitHub Actions (Ubuntu), bioconda packages</dd>
+        <dt>분석 소프트웨어</dt>
+        <dd><a href="https://github.com/jodyphelan/TBProfiler" target="_blank" rel="noopener">TB-Profiler</a> 7.0.1 (master, e7873d3), pathogen-profiler 5.5.0</dd>
+        <dt>변이 데이터베이스</dt>
+        <dd>who_v3: WHO 결핵 변이 카탈로그 v3 기반 (커밋 618cf0ff, 74개 유전자, 변이 41,139개)</dd>
+        <dt>파이프라인</dt>
+        <dd>Trimmomatic → BWA-MEM (장문 read는 minimap2) → FreeBayes 변이 호출, Delly 구조변이, IS6110 삽입 탐지, snpEff 주석</dd>
+        <dt>실행 환경</dt>
+        <dd>GitHub Actions (Ubuntu), bioconda 패키지</dd>
       </dl>
-      <p class="ref">Phelan JE et al. Integrating informatics tools and portable sequencing technology for rapid detection of resistance to anti-tuberculous drugs. <a href="https://genomemedicine.biomedcentral.com/articles/10.1186/s13073-019-0650-x" target="_blank" rel="noopener"><i>Genome Medicine</i> 11, 41 (2019)</a>.</p>
+      <p class="ref" lang="en">Phelan JE et al. Integrating informatics tools and portable sequencing technology for rapid detection of resistance to anti-tuberculous drugs. <a href="https://genomemedicine.biomedcentral.com/articles/10.1186/s13073-019-0650-x" target="_blank" rel="noopener"><i>Genome Medicine</i> 11, 41 (2019)</a>.</p>
     </section>
   </div>
 

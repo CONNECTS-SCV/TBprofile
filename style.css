@@ -4,7 +4,7 @@
   --accent: #1f5f8b; --accent-ink: #ffffff;
   --res: #a1221b; --warn: #8a5300; --ok: #2f6b3f; --run: #1f5f8b;
   --code-bg: #f0f2f4;
-  --f-body: "IBM Plex Sans", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root {
