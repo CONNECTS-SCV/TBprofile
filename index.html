@@ -32,12 +32,23 @@ header p { max-width: 80ch; }
     <section aria-labelledby="h-data">
       <h3 id="h-data">분석 자료</h3>
       <dl>
-        <dt>내용</dt>
-        <dd>결핵균(<i>Mycobacterium tuberculosis</i>) 유전체 데이터의 약제내성, 계통, spoligotype 분석 결과</dd>
         <dt>por5A</dt>
-        <dd>TB-Profiler 공식 테스트 샘플 (Illumina paired-end FASTQ, VCF)</dd>
+        <dd>결과가 알려진 TB-Profiler 공식 테스트 샘플입니다. 이 샘플로 분석 파이프라인을 검증했으며, 계통(lineage 4.3.4.2), 내성 유형(MDR-TB), 내성 변이 5개가 기대 결과와 일치했습니다. FASTQ와 VCF 두 형식 모두 같은 결과를 얻었습니다.</dd>
         <dt>예제 FASTQ</dt>
-        <dd>TB-Profiler 저장소 수록 예제 데이터</dd>
+        <dd>TB-Profiler 저장소에 수록된 소량 데이터입니다. 표적 유전자 대부분의 커버리지가 부족해 <i>rpoB</i>만 판정되었으며, 데이터가 부족할 때 결과가 어떻게 보고되는지 보여 주는 예시입니다.</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="h-req">
+      <h3 id="h-req">의뢰 데이터 분석</h3>
+      <dl>
+        <dt>분석 가능한 데이터</dt>
+        <dd>Illumina · Oxford Nanopore · PacBio FASTQ, BAM, VCF, 조립 유전체 FASTA, ENA/SRA 런 번호</dd>
+        <dt>제공 결과</dt>
+        <dd>21개 약제별 내성 판정과 근거 변이, 변이 빈도(이질내성), 계통, spoligotype, 유전자별 커버리지</dd>
+        <dt>데이터 요건</dt>
+        <dd>모든 약제를 판정하려면 표적 유전자 전체에 충분한 커버리지가 필요합니다. 일반적인 전장 유전체 시퀀싱 데이터면 충분합니다.</dd>
+        <dt>진행 방식</dt>
+        <dd>데이터를 받으면 같은 파이프라인으로 분석해 이 페이지에 결과를 추가합니다.</dd>
       </dl>
     </section>
     <section aria-labelledby="h-meth">
