@@ -13,7 +13,7 @@
  },
  {
   "run_id": 46408279779,
-  "title": "Keep snpEff share dir (removing it breaks the snpEff wrapper)",
+  "title": "예제 3종 (por5A FASTQ · por5A VCF · 저장소 예제 FASTQ)",
   "createdAt": "2026-11-30T11:19:40Z",
   "samples": [
    {
