@@ -70,6 +70,5 @@ function sampleHTML(s) {
   h += `<details><summary>Other variants in target genes — ${s.other_variants.length}</summary>${s.other_variants.length ? varTable(s.other_variants) : ""}</details>`;
   h += `<details><summary>Variants failing QC filters — ${s.qc_fail_variants.length}</summary>${s.qc_fail_variants.length ? varTable(s.qc_fail_variants) : ""}</details>`;
   h += `<details><summary>TB-Profiler text report</summary><pre>${esc(s.text_report)}</pre></details>`;
-  h += `<p class="hint">TB-Profiler ${esc(s.pipeline.software_version)} · database ${esc(s.pipeline.db)} (${esc(s.pipeline.db_commit)}) · ${s.pipeline.software.map(x => esc(x.software)).join(", ")}</p>`;
   return h;
 }

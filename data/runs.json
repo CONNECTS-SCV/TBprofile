@@ -1,26 +1,9 @@
 [
  {
-  "run_id": 46410006148,
-  "title": "por5A (Illumina paired-end FASTQ)",
-  "createdAt": "2026-11-30T11:30:46Z",
-  "samples": [
-   {
-    "id": "por5A_fastq",
-    "drtype": "MDR-TB",
-    "sub_lineage": "lineage4.3.4.2"
-   }
-  ]
- },
- {
   "run_id": 46408279779,
-  "title": "Validation set: por5A FASTQ, por5A VCF, repository example FASTQ",
+  "title": "por5A (FASTQ, VCF) · example FASTQ",
   "createdAt": "2026-11-30T11:19:40Z",
   "samples": [
-   {
-    "id": "example_fastq",
-    "drtype": "RR-TB",
-    "sub_lineage": "lineage4.3.4"
-   },
    {
     "id": "por5A_fastq",
     "drtype": "MDR-TB",
@@ -30,6 +13,11 @@
     "id": "por5A_vcf",
     "drtype": "MDR-TB",
     "sub_lineage": "lineage4.3.4.2"
+   },
+   {
+    "id": "example_fastq",
+    "drtype": "RR-TB",
+    "sub_lineage": "lineage4.3.4"
    }
   ]
  }
