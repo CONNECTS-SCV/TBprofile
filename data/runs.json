@@ -1,7 +1,7 @@
 [
  {
   "run_id": 46410006148,
-  "title": "por5A_fastq",
+  "title": "por5A (Illumina paired-end FASTQ)",
   "createdAt": "2026-11-30T11:30:46Z",
   "samples": [
    {
@@ -13,7 +13,7 @@
  },
  {
   "run_id": 46408279779,
-  "title": "예제 3종 (por5A FASTQ · por5A VCF · 저장소 예제 FASTQ)",
+  "title": "Validation set: por5A FASTQ, por5A VCF, repository example FASTQ",
   "createdAt": "2026-11-30T11:19:40Z",
   "samples": [
    {
